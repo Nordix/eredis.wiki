@@ -3,4 +3,14 @@ A client, like eredis_cluster, uses `process_flag(trap_exit, true)` when startin
 `eredis:start_link(Address, Port, Options)`
 We should make sure we dont crash and return an error instead (only applicable with `no_reconnect`)
 
+# Reconnect when setopt fails
 
+```
+handle_info({tcp, Socket, Data}, #state{socket = Socket} = State) ->
+    ok = inet:setopts(Socket, [{active, once}]),
+    {noreply, handle_response(Data, State)};
+
+%% Receive TLS data from socket. Match `Socket' to enforce sanity.
+handle_info({ssl, Socket, Data}, #state{socket = Socket} = State) ->
+    ok = ssl:setopts(Socket, [{active, once}]),
+```
