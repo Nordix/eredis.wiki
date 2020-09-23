@@ -14,3 +14,8 @@ handle_info({tcp, Socket, Data}, #state{socket = Socket} = State) ->
 handle_info({ssl, Socket, Data}, #state{socket = Socket} = State) ->
     ok = ssl:setopts(Socket, [{active, once}]),
 ```
+
+# Update README regarding reconnect_sleep
+
+When using reconnect_sleep=no_reconnect there will be no reconnections
+https://github.com/Nordix/eredis#connect-a-client-start_link0-3
