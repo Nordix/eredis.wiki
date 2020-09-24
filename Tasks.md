@@ -3,6 +3,8 @@ A client, like eredis_cluster, uses `process_flag(trap_exit, true)` when startin
 `eredis:start_link(Address, Port, Options)`
 We should make sure we dont crash and return an error instead (only applicable with `no_reconnect`)
 
+# Add comment about gen_server:init() return {stop, Reason}...will give crash
+
 # Reconnect when setopt fails
 
 ```
